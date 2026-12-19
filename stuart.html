@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Burger Daddy · Stuart (concept)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141110">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Lobster&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141110;--coal:#1d1916;--bone:#f4ede3;--paper:#fbf7f1;--red:#d50f12;--red-d:#ad0c0f;--gold:#d9a441;--mute:#8a7d70;--line:rgba(255,255,255,.12);
+--serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;text-rendering:optimizeLegibility;font-synthesis:none}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+img,video{display:block;max-width:100%}img{image-rendering:high-quality}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.eyebrow{font:700 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:1.02}
+h2{font-size:clamp(40px,5vw,72px)}
+h2 em,h1 em{font-style:italic;color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 15px var(--sans);text-decoration:none;border-radius:999px;padding:16px 26px;border:1.5px solid transparent;transition:transform .2s,background .2s,color .2s}
+.btn:active{transform:scale(.97)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-d)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}.btn-ghost:hover{background:#fff;color:var(--ink)}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#000}
+.arrow{transition:transform .2s}.btn:hover .arrow{transform:translateX(4px)}
+
+/* header: clear over the film, solid after */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,box-shadow .35s}
+header .wrap{display:flex;align-items:center;gap:28px;height:76px}
+header .logo{background:#fff;border-radius:10px;padding:6px 10px}
+header .logo img{height:30px;width:auto}
+header nav{display:flex;gap:28px;margin-left:auto;font:600 14.5px var(--sans);color:#fff}
+header nav a{text-decoration:none;opacity:.9}header nav a:hover{opacity:1}
+header.solid{background:rgba(20,17,16,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.status{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--sans);color:#fff;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#999}
+.open .dot{background:#35c46a;box-shadow:0 0 0 4px rgba(53,196,106,.22)}.closed .dot{background:var(--red)}
+
+.sw{display:inline-flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px;font:600 12.5px var(--sans)}
+.sw a{color:#fff;text-decoration:none;padding:7px 13px;border-radius:999px;opacity:.75}.sw a.on{background:#fff;color:var(--ink);opacity:1}
+@media (max-width:900px){.sw{display:none}.sw-m{display:flex!important}}
+.sw-m{display:none;position:relative;z-index:3;gap:8px;margin-bottom:18px}
+.sw-m a{font:600 12.5px var(--sans);color:#fff;text-decoration:none;padding:8px 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px}.sw-m a.on{background:#fff;color:var(--ink)}
+/* hero film */
+.hero{position:relative;height:100svh;min-height:640px;max-height:1000px;overflow:hidden;background:#000;color:#fff}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(1.12) brightness(.98);transform:scale(1.01);animation:drift 20s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:transform;backface-visibility:hidden}
+@keyframes drift{to{transform:scale(1.06) translate(-.6%,-.8%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,8,7,.82) 0%,rgba(10,8,7,.45) 42%,rgba(10,8,7,0) 70%),linear-gradient(0deg,rgba(10,8,7,.7) 0%,rgba(10,8,7,0) 35%)}
+.grain{position:absolute;inset:-50%;z-index:2;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px;opacity:.1;mix-blend-mode:overlay;animation:grain .9s steps(6) infinite}
+@keyframes grain{0%,100%{transform:none}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
+.hero .wrap{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:88px}
+.hero .eyebrow{color:var(--gold);opacity:0;animation:up .8s .2s forwards}
+.hero h1{font-size:clamp(58px,9vw,140px);margin:18px 0 22px;max-width:11ch;opacity:0;animation:up 1s .4s forwards}
+.hero h1 em{color:#fff;font-style:italic}
+.hero p.lede{font-size:clamp(17px,1.5vw,20px);max-width:44ch;color:rgba(255,255,255,.86);opacity:0;animation:up 1s .6s forwards}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;opacity:0;animation:up 1s .8s forwards}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero .side{position:absolute;right:28px;bottom:88px;z-index:3;display:grid;gap:10px;text-align:right;font:600 13px var(--sans);color:rgba(255,255,255,.85)}
+.hero .side b{display:block;font:500 28px var(--serif);color:#fff}
+.scroll{position:absolute;left:50%;bottom:22px;z-index:3;width:1px;height:44px;background:linear-gradient(#fff,transparent);opacity:.6;animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ticker */
+.tick{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap}
+.tick div{display:inline-flex;gap:44px;padding:15px 0;font:500 20px var(--serif);font-style:italic;animation:mq 34s linear infinite}
+.tick span::after{content:"✦";font-style:normal;margin-left:44px;font-size:13px;vertical-align:middle;opacity:.7}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* method */
+.method{padding:130px 0 110px}
+.method .top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:64px}
+.method .top p{font-size:18px;color:#4a4039;max-width:46ch}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.step .ph{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#ddd}
+.step img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.step.in img{transform:scale(1)}
+.step:hover img{transform:scale(1.04)}
+.step .n{font:500 15px var(--serif);font-style:italic;color:var(--red);margin:22px 0 6px}
+.step h3{font-size:28px;margin-bottom:8px}
+.step p{color:#5a4f46;font-size:15.5px;max-width:34ch}
+
+/* menu: list + sticky picture */
+.menu{background:var(--ink);color:var(--bone);padding:120px 0}
+.menu .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:start}
+.menu h2{color:#fff;margin:14px 0 40px}
+.menu .eyebrow{color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:22px 0;border-top:1px solid var(--line);text-decoration:none;cursor:pointer;transition:padding .25s}
+.row:last-of-type{border-bottom:1px solid var(--line)}
+.row h3{font-size:30px;color:#fff;transition:color .2s}
+.row .pr{font:600 16px var(--sans);color:var(--gold);align-self:center}
+.row p{grid-column:1/-1;color:rgba(244,237,227,.62);font-size:15px}
+.row .th{display:none}
+.row:hover,.row.on{padding-left:14px}
+.row.on h3,.row:hover h3{color:var(--red)}
+.pic{position:sticky;top:110px;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#000}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .55s,transform 1.2s cubic-bezier(.2,.7,.2,1);filter:contrast(1.05) saturate(1.1)}
+.pic img.on{opacity:1;transform:scale(1)}
+.pic .cap{position:absolute;left:18px;bottom:18px;z-index:2;background:rgba(20,17,16,.7);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:9px 16px;font:600 13px var(--sans)}
+.menu .more{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
+
+/* chef */
+.chef{display:grid;grid-template-columns:1fr 1fr;min-height:720px;background:var(--bone)}
+.chef .img{position:relative;overflow:hidden}
+.chef .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chef .txt{padding:110px clamp(28px,7vw,120px);display:flex;flex-direction:column;justify-content:center}
+.chef h2{margin:16px 0 26px}
+.chef p{font-size:18px;color:#4a4039;max-width:44ch;margin-bottom:16px}
+.chef .sig{font:500 26px var(--serif);font-style:italic;margin-top:14px}
+.chef .sig small{display:block;font:600 13px var(--sans);font-style:normal;color:var(--mute);margin-top:4px}
+
+/* word of mouth */
+.wom{padding:120px 0}
+.wom .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.wom figure{border-top:2px solid var(--ink);padding-top:22px}
+.wom blockquote{font:500 24px/1.3 var(--serif);letter-spacing:-.01em}
+.wom figcaption{margin-top:14px;font:600 13px var(--sans);color:var(--mute)}
+.yelp{margin-top:56px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;background:#fff;border:1px solid #e9dfd2;border-radius:20px;padding:22px 26px}
+.yelp b{font:500 40px/1 var(--serif)}
+.yelp .st{color:#f43939;letter-spacing:2px;font-size:20px}
+.yelp .st i{font-style:normal;background:linear-gradient(90deg,#f43939 10%,#d8cfc4 10%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.yelp small{display:block;color:var(--mute);font-weight:600}
+.yelp .go{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.yelp .go a.r{background:#d32323;color:#fff;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:999px}
+.yelp .go a.w{font-weight:700;text-decoration:none;border-bottom:1.5px solid}
+
+/* locations */
+.locs{background:var(--ink);color:var(--bone);padding:120px 0}
+.locs h2{color:#fff;margin:14px 0 50px}
+.locs .eyebrow{color:var(--gold)}
+.lgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}
+.loc{border-radius:22px;overflow:hidden;background:var(--coal);border:1px solid var(--line);display:flex;flex-direction:column}
+.loc .ph{aspect-ratio:16/9;overflow:hidden}
+.loc .ph img{width:100%;height:100%;object-fit:cover}
+.loc .bd{padding:30px 32px 34px;display:flex;flex-direction:column;gap:14px;flex:1}
+.loc h3{font-size:38px;color:#fff}
+.loc .tag{align-self:flex-start;font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:rgba(53,196,106,.16);color:#7fe0a3}
+.loc .tag.soon{background:rgba(217,164,65,.16);color:var(--gold)}
+.loc dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:15px;color:rgba(244,237,227,.8)}
+.loc dt{color:var(--mute);font-weight:600}
+.loc .act{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.loc.soon .bd{justify-content:center}
+.loc.soon .big{font:500 clamp(54px,6vw,88px)/.95 var(--serif);font-style:italic;color:var(--gold)}
+
+/* franchise */
+.fr{position:relative;overflow:hidden;padding:120px 0;background:var(--red);color:#fff}
+.fr .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center}
+.fr h2 em{color:var(--ink)}
+.fr p{font-size:18px;color:#ffe3e0;max-width:44ch;margin-top:18px}
+.fr .box{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:30px}
+.fr .box li{list-style:none;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.2);font-weight:600;display:flex;gap:12px}
+.fr .box li:last-child{border:0}
+.fr .box li::before{content:"✦";color:var(--ink)}
+.fr .btn{margin-top:22px;background:#fff;color:var(--red)}
+
+footer{background:#0d0b0a;color:#a69888;padding:60px 0 130px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer b{color:#fff}footer a{color:#fff;text-decoration:none}
+.bar{display:none}
+
+@media (max-width:900px){
+  header nav{display:none}header .status{margin-left:auto}
+  .hero{min-height:600px}.hero .side,.scroll{display:none}.hero .wrap{padding-bottom:112px}
+  .hero h1{font-size:clamp(46px,13vw,64px)}
+  .hero .ctas .btn{white-space:nowrap;padding:15px 18px}
+  header .logo img{height:24px}
+  .hero::after{background:linear-gradient(0deg,rgba(10,8,7,.88) 0%,rgba(10,8,7,.35) 55%,rgba(10,8,7,.15) 100%)}
+  .hero .ctas .btn{flex:1;justify-content:center}
+  .method{padding:84px 0 70px}.method .top{grid-template-columns:1fr;gap:18px;margin-bottom:40px}
+  .steps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -28px;padding:0 28px 8px}
+  .step{scroll-snap-align:start}
+  .menu{padding:84px 0}.menu .grid{grid-template-columns:1fr;gap:0}.pic{display:none}
+  .row{grid-template-columns:72px 1fr auto}.row .th{display:block;grid-row:1/3;width:72px;height:72px;border-radius:12px;object-fit:cover}
+  .row p{grid-column:2/-1}.row h3{font-size:22px}.row .pr{font-size:14px;white-space:nowrap}
+  .row[data-i="0"] .pr{font-size:0}.row[data-i="0"] .pr::after{content:"from $8.99";font-size:14px}.row:hover,.row.on{padding-left:0}
+  .chef{grid-template-columns:1fr;min-height:0}.chef .img{aspect-ratio:4/3}.chef .txt{padding:64px 28px}
+  .wom{padding:84px 0}.wom .grid{grid-template-columns:1fr;gap:30px}
+  .yelp .go{margin-left:0}
+  .locs{padding:84px 0}.lgrid{grid-template-columns:1fr}
+  .fr{padding:84px 0}.fr .wrap{grid-template-columns:1fr}
+  .bar{display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:8px;position:fixed;inset:auto 0 0 0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(20,17,16,.95);backdrop-filter:blur(10px)}
+  .bar a{display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;font-size:14px;border-radius:999px;padding:14px 4px;background:rgba(255,255,255,.1);color:#fff}
+  .bar a.main{background:var(--red);font-size:15.5px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero .eyebrow,.hero h1,.hero .lede,.hero .ctas{opacity:1}}
+
+/* ===== new look: modern + colorful (matches the new packaging) ===== */
+:root{--ink:#13233f;--coal:#1b2f52;--bone:#fff1db;--paper:#fffaf2;--gold:#ffb627;--teal:#14a3a8;--sky:#5cc3ef;--mute:#66708a;--line:rgba(255,255,255,.16);
+--disp:"Bricolage Grotesque","Inter",system-ui,sans-serif;--script:"Lobster","Brush Script MT",cursive}
+h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.035em;line-height:.98}
+h1 em,h2 em{font-family:var(--script);font-weight:400;font-style:normal;letter-spacing:0;color:var(--red)}
+.hero h1 em{color:var(--gold)}
+.hero::after{background:linear-gradient(90deg,rgba(19,35,63,.86) 0%,rgba(19,35,63,.45) 45%,rgba(19,35,63,0) 72%),linear-gradient(0deg,rgba(19,35,63,.75) 0%,rgba(19,35,63,0) 38%)}
+.hero .eyebrow{color:var(--gold)}
+.hero .side b{font-family:var(--disp);font-weight:800}
+header.solid{background:rgba(19,35,63,.94)}
+.eyebrow{color:var(--teal)}
+.tick{background:linear-gradient(90deg,var(--red),#ff6a3d 30%,var(--gold) 52%,var(--teal) 76%,var(--sky))}
+.tick div{font:800 19px var(--disp);font-style:normal;letter-spacing:-.01em}
+.method{background:var(--paper)}
+.step .ph{border-radius:24px;box-shadow:0 18px 40px -22px rgba(19,35,63,.45)}
+.step .n{display:inline-block;font:800 13px var(--disp);font-style:normal;color:#fff;background:var(--teal);border-radius:999px;padding:5px 11px}
+.step:nth-child(2) .n{background:var(--red)}.step:nth-child(3) .n{background:var(--gold);color:var(--ink)}
+.menu,.locs{background:var(--ink)}
+.menu .eyebrow,.locs .eyebrow{color:var(--gold)}
+.menu h2 em,.locs h2 em{color:var(--gold)}
+.row h3{font-family:var(--disp);font-weight:700}
+.row.on h3,.row:hover h3{color:var(--gold)}
+.row .pr{color:var(--sky)}
+.pic{border-radius:28px}
+.chef{background:linear-gradient(135deg,var(--bone),#ffe2c2)}
+.wom figure{border-top:4px solid var(--red);border-radius:2px}
+.wom figure:nth-child(2){border-color:var(--teal)}.wom figure:nth-child(3){border-color:var(--gold)}
+.wom blockquote{font:700 23px/1.25 var(--disp);letter-spacing:-.02em}
+.loc{background:var(--coal);border-radius:26px}
+.loc .tag{background:rgba(20,163,168,.2);color:#7ee3e6}
+.fr{background:var(--teal)}
+.fr h2 em{color:var(--gold)}
+.fr p{color:#e6fbfb}
+.fr .box li::before{color:var(--gold)}
+.fr .btn{color:var(--teal)}
+footer{background:#0d1830}
+.bar{background:rgba(19,35,63,.96)!important}
+.btn-sun{background:var(--gold);color:var(--ink)}.btn-sun:hover{background:#ffc54f}
+/* holiday band (shows Nov 20 – Jan 6 only) */
+.xmas{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 85% 20%,#1f8f5f 0%,#0f5d3e 45%,#0b3f2b 100%);color:#fff;padding:90px 0}
+.xmas[hidden]{display:none}
+.xmas .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.xmas .eyebrow{color:var(--gold)}
+.xmas h2{color:#fff;margin:14px 0 18px}.xmas h2 em{color:var(--gold)}
+.xmas p{font-size:18px;color:rgba(255,255,255,.86);max-width:42ch}
+.xmas .ph{aspect-ratio:1/1;border-radius:28px;overflow:hidden;transform:rotate(2.5deg);box-shadow:0 30px 60px -25px rgba(0,0,0,.6);border:6px solid #fff}
+.xmas .ph img{width:100%;height:100%;object-fit:cover}
+.xmas .dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.5) 1.2px,transparent 1.6px);background-size:46px 46px;opacity:.25;animation:snow 14s linear infinite}
+@keyframes snow{to{background-position:0 460px}}
+.xmas .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+/* rewards */
+.rw{background:linear-gradient(120deg,var(--sky),#8fd8f5 45%,var(--gold));padding:90px 0}
+.rw .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.rw h2{color:var(--ink);margin:14px 0 16px}.rw h2 em{color:var(--red)}
+.rw .eyebrow{color:var(--ink)}
+.rw p{font-size:18px;color:#21324f;max-width:42ch}
+.rw .ph{aspect-ratio:4/3;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(19,35,63,.55)}
+.rw .ph img{width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){.xmas .wrap,.rw .wrap{grid-template-columns:1fr;gap:34px}.xmas,.rw{padding:70px 0}.xmas .ph{transform:none}}
+@media (prefers-reduced-motion:reduce){.xmas .dots{animation:none}}
+
+/* ===== surf + skate shop layer ===== */
+html,body{overflow-x:clip}
+:root{--hard:5px 5px 0 var(--ink)}
+.btn{border:2.5px solid var(--ink)!important;box-shadow:var(--hard);transition:transform .12s,box-shadow .12s,background .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.hero .btn-ghost,.xmas .btn-ghost,.loc .btn-ghost{border-color:#fff!important;box-shadow:5px 5px 0 rgba(0,0,0,.55)}
+header .btn{box-shadow:3px 3px 0 var(--ink)}
+/* tape-label eyebrows */
+.eyebrow{display:inline-block;background:var(--gold);color:var(--ink)!important;padding:7px 12px 6px;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--ink);letter-spacing:.16em}
+.menu .eyebrow,.locs .eyebrow{background:var(--teal);color:#fff!important}
+.xmas .eyebrow{background:#fff}
+.fr .eyebrow{background:var(--gold)!important;opacity:1!important}
+/* spinning badge, like a shop sticker */
+.badge{position:absolute;right:6%;top:24%;z-index:3;width:150px;height:150px;animation:spin 18s linear infinite}
+.badge text{font:800 13.5px var(--disp);letter-spacing:.2em;fill:#fff;text-transform:uppercase}
+.badge .core{fill:var(--red);stroke:#fff;stroke-width:3}
+.badge .ico{font-size:40px}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* wave divider under the hero */
+.wave{display:block;width:100%;height:46px;margin-top:-45px;position:relative;z-index:4}
+/* ticker as a tilted sticker strip */
+.tick{transform:rotate(-1.2deg);margin:-6px -10px 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);position:relative;z-index:5}
+.tick span::after{content:"✸";font-size:16px;margin-left:44px;opacity:1}
+/* sticker cards */
+.step .ph{border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);border-radius:20px}
+.step:nth-child(1) .ph{transform:rotate(-1.5deg)}.step:nth-child(3) .ph{transform:rotate(1.5deg)}
+.method,.wom{background-color:var(--paper);background-image:radial-gradient(rgba(19,35,63,.09) 1.3px,transparent 1.6px);background-size:22px 22px}
+.pic{border:4px solid #fff;box-shadow:10px 10px 0 var(--teal)}
+.chef .img img{filter:saturate(1.08)}
+.wom figure{background:#fff;border:3px solid var(--ink)!important;border-radius:18px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.wom figure:nth-child(1){transform:rotate(-1deg)}.wom figure:nth-child(3){transform:rotate(1deg)}
+.wom figure:nth-child(1){box-shadow:6px 6px 0 var(--red)}.wom figure:nth-child(2){box-shadow:6px 6px 0 var(--teal)}.wom figure:nth-child(3){box-shadow:6px 6px 0 var(--gold)}
+.yelp{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.rw .ph,.xmas .ph{border:4px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+/* location cards cut like skate decks */
+.loc{border:3px solid #fff;border-radius:120px 120px 28px 28px;overflow:hidden}
+.loc .ph{border-bottom:3px solid #fff}
+.fr .box{border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:rgba(255,255,255,.12)}
+/* checkerboard trim */
+.checker{height:26px;background:conic-gradient(var(--ink) 25%,var(--paper) 0 50%,var(--ink) 0 75%,var(--paper) 0) 0 0/26px 26px}
+@media (max-width:900px){.badge{width:96px;height:96px;right:5%;top:96px}.badge text{font-size:15px}.step:nth-child(n) .ph{transform:none}.loc{border-radius:70px 70px 24px 24px}}
+@media (prefers-reduced-motion:reduce){.badge{animation:none}}
+.new{display:inline-block;vertical-align:middle;font:800 12px var(--disp);letter-spacing:.12em;text-transform:uppercase;background:var(--gold);color:var(--ink);padding:5px 9px;transform:rotate(-4deg);box-shadow:3px 3px 0 #000;margin-left:8px}
+</style>
+</head>
+<body>
+
+<header id="hdr"><div class="wrap">
+  <a class="logo" href="#"><img src="https://burgerdaddy.us/pluto-images/bd98a850-aa76-40c0-a725-b333768746ae.png" alt="Burger Daddy" fetchpriority="high"></a>
+  <nav><a href="#method">How we cook</a><a href="#menu">Menu</a><a href="#chef">The chef</a><a href="#locations">Locations</a><a href="https://burgerdaddy.us/catering">Catering</a></nav>
+  <span class="sw"><a class="on" href="stuart.html">Stuart</a><a href="palm-city.html">Palm City</a></span>
+  <span class="status" id="status"><span class="dot"></span><span id="statusText">Open daily 11 AM</span></span>
+  <a class="btn btn-red" href="https://burgerdaddy.us/menu/stuartfl" style="padding:11px 20px">Order</a>
+</div></header>
+
+<section class="hero">
+  <video autoplay muted loop playsinline preload="auto" poster="https://burgerdaddy.us/pluto-videos/zhg36ASo7C01/3563d23fe633caf477ff/poster.jpg" aria-hidden="true">
+    <source src="https://burgerdaddy.us/pluto-videos/zhg36ASo7C01/3563d23fe633caf477ff/hero.webm" type="video/webm">
+    <source src="https://burgerdaddy.us/pluto-videos/zhg36ASo7C01/3563d23fe633caf477ff/hero.mp4" type="video/mp4">
+  </video>
+  <div class="grain"></div>
+  <div class="wrap">
+    <div class="sw-m"><a class="on" href="stuart.html">Stuart</a><a href="palm-city.html">Palm City</a></div>
+    <span class="eyebrow">Stuart · The original · Since 2024</span>
+    <h1>Smash hard. <em>Ride free.</em></h1>
+    <p class="lede">Chef-built smash burgers for people who live wide open. Angus, never frozen, smashed until the edges go crisp. From the team behind South Fork Kitchen.</p>
+    <div class="ctas">
+      <a class="btn btn-red" href="https://burgerdaddy.us/menu/stuartfl">Order pickup <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="#menu">See the menu</a>
+    </div>
+  </div>
+  <div class="side"><div><b>$8.99</b>Smash Daddy, single</div><div><b id="sideHours">11 – 9</b>Today on SE Indian St</div></div>
+  <div class="scroll" aria-hidden="true"></div>
+  <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle class="core" cx="100" cy="100" r="98"/><text><textPath href="#ring">Smash hard ✸ Ride free ✸ Smash hard ✸ Ride free ✸</textPath></text><text class="ico" x="100" y="114" text-anchor="middle">🍔</text></svg>
+</section>
+<svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C120,6 240,6 360,24 C480,42 600,42 720,24 C840,6 960,6 1080,24 C1200,42 1320,42 1440,22 L1440,46 L0,46 Z" fill="#fffaf2"/></svg>
+
+<div class="tick" aria-hidden="true"><div>
+  <span>Smashed to order</span><span>Angus, never frozen</span><span>Thick shakes</span><span>Cold beer</span><span>Onion rings</span><span>The BAMF</span><span>900 SE Indian St</span>
+  <span>Smashed to order</span><span>Angus, never frozen</span><span>Thick shakes</span><span>Cold beer</span><span>Onion rings</span><span>The BAMF</span><span>900 SE Indian St</span>
+</div></div>
+
+
+<section class="xmas" id="xmas" hidden><div class="dots"></div><div class="wrap">
+  <div>
+    <span class="eyebrow">Holiday gifting</span>
+    <h2>Stocking stuffer, <em>sorted.</em></h2>
+    <p>A Burger Daddy gift card for everyone on your list who lives wide open. Or treat the crew to holiday catering.</p>
+    <div class="ctas"><a class="btn btn-sun" href="https://burgerdaddy.us/gift-cards">Buy a gift card <span class="arrow">→</span></a><a class="btn btn-ghost" href="https://burgerdaddy.us/catering">Holiday catering</a></div>
+  </div>
+  <div class="ph"><img loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/cbde1dd0-a38d-456e-85f9-224bb6c255da.png" alt="A Burger Daddy double cheeseburger in its wrapper"></div>
+</div></section>
+
+<section class="method" id="method"><div class="wrap">
+  <div class="top">
+    <div><span class="eyebrow">How we cook</span><h2 style="margin-top:14px">Simple food, <em>done right.</em></h2></div>
+    <p>A smash burger only has a few parts, so each one has to be good. Here's what goes into every one we make.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal"><div class="ph"><img loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/f3a1a837-5827-48f4-ae51-0aa9635ea62f.jpg" alt="Smash Daddy burger"></div><div class="n">01</div><h3>The beef</h3><p>Angus, never frozen, from local suppliers where we can get it.</p></div>
+    <div class="step reveal"><div class="ph"><img loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/dcd87d61-2c2b-4f17-a5d3-925ba05d93fc.png" alt="Bacon double smash burger"></div><div class="n">02</div><h3>The smash</h3><p>Pressed thin on a screaming-hot flat-top. That's where the crust and the flavor come from.</p></div>
+    <div class="step reveal"><div class="ph"><img loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/843ed64c-f92b-409e-a397-ec8b8992cf62.jpg" alt="The BAMF burger"></div><div class="n">03</div><h3>The build</h3><p>Melted American, grilled onions, house sauce, a soft bun. Made when you order it.</p></div>
+  </div>
+</div></section>
+
+<section class="menu" id="menu"><div class="wrap grid">
+  <div>
+    <span class="eyebrow">The menu</span>
+    <h2>Pick your <em>burger.</em></h2>
+    <a class="row on" data-i="0" href="https://burgerdaddy.us/menu/stuartfl"><img class="th" loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/f3a1a837-5827-48f4-ae51-0aa9635ea62f.jpg" alt=""><h3>Smash Daddy</h3><span class="pr">$8.99 / 11.99 / 15.99</span><p>Grilled onions, double American, pickles, secret sauce</p></a>
+    <a class="row" data-i="1" href="https://burgerdaddy.us/menu/stuartfl"><img class="th" loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/843ed64c-f92b-409e-a397-ec8b8992cf62.jpg" alt=""><h3>The BAMF</h3><span class="pr">from $12.99</span><p>Black Angus, bacon-onion jam. The one that started at South Fork.</p></a>
+    <a class="row" data-i="2" href="https://burgerdaddy.us/menu/stuartfl"><img class="th" loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/cfb07751-4536-4bd3-8e84-df90b1255fef.png" alt=""><h3>OG Bacon</h3><span class="pr">from $8.99</span><p>American, grilled onions, bacon, secret sauce</p></a>
+    <a class="row" data-i="3" href="https://burgerdaddy.us/menu/stuartfl"><img class="th" loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/5e1a1ab7-8d23-4ae2-ba3b-76966f0a7f36.png" alt=""><h3>Truffle Mushroom</h3><span class="pr">Order</span><p>Swiss, garlic mushrooms, truffle mayo</p></a>
+    <a class="row" data-i="4" href="https://burgerdaddy.us/menu/stuartfl"><img class="th" loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/eb38dee3-17df-4462-a1fb-068458b4e797.png" alt=""><h3>Plant Daddy</h3><span class="pr">from $8.99</span><p>Falafel patty, tahini, the works</p></a>
+    <a class="row" data-i="5" href="https://burgerdaddy.us/menu/stuartfl"><img class="th" loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/external-images/gqePywNeFSqO-zUXeOM2uOWa5.png" alt=""><h3>Thick shakes</h3><span class="pr">$7.99</span><p>Cookies &amp; cream, brownie, strawberry, vanilla. Dairy-free on request.</p></a>
+    <div class="more"><a class="btn btn-red" href="https://burgerdaddy.us/menu/stuartfl">Full menu &amp; order <span class="arrow">→</span></a></div>
+  </div>
+  <div class="pic" id="pic">
+    <img class="on" decoding="async" src="https://burgerdaddy.us/pluto-images/f3a1a837-5827-48f4-ae51-0aa9635ea62f.jpg" alt="Smash Daddy">
+    <img loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/843ed64c-f92b-409e-a397-ec8b8992cf62.jpg" alt="The BAMF">
+    <img loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/cfb07751-4536-4bd3-8e84-df90b1255fef.png" alt="OG Bacon">
+    <img loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/5e1a1ab7-8d23-4ae2-ba3b-76966f0a7f36.png" alt="Truffle Mushroom">
+    <img loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/eb38dee3-17df-4462-a1fb-068458b4e797.png" alt="Plant Daddy">
+    <img loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/external-images/gqePywNeFSqO-zUXeOM2uOWa5.png" alt="Shakes">
+    <span class="cap" id="cap">Smash Daddy · from $8.99</span>
+  </div>
+</div></section>
+
+<section class="chef" id="chef">
+  <div class="img"><img loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/8feb79f8-b107-44ac-8bc2-b55fa4bab1f8.jpg" alt="The bar at Burger Daddy Stuart"></div>
+  <div class="txt">
+    <span class="eyebrow">The chef</span>
+    <h2>Started next door, <em>at South Fork.</em></h2>
+    <p>Chef Ron Kerr opened South Fork Kitchen &amp; Bar in 2017. Its award-winning BAMF Burger is on the menu here too.</p>
+    <p>Burger Daddy keeps the same kitchen standards in a faster, louder room, with cold beer and thick shakes.</p>
+    <div class="sig">Ron Kerr<small>Chef &amp; owner</small></div>
+  </div>
+</section>
+
+<section class="wom"><div class="wrap">
+  <span class="eyebrow">Word of mouth</span>
+  <h2 style="margin-top:14px">What Stuart <em>keeps saying.</em></h2>
+  <div class="grid">
+    <figure><blockquote>"Had the OG Bacon burger, onion rings and strawberry shake. Best burger I've had in years."</blockquote><figcaption>Guest review</figcaption></figure>
+    <figure><blockquote>"Onion burger was one of the best I've ever had. Milkshakes are also fire."</blockquote><figcaption>Guest review</figcaption></figure>
+    <figure><blockquote>"Best hot dogs anywhere."</blockquote><figcaption>Tripadvisor review</figcaption></figure>
+  </div>
+  <div class="yelp">
+    <div><div style="display:flex;align-items:center;gap:12px"><b>4.1</b><span class="st">★★★★<i>★</i></span></div><small>107 reviews on Yelp</small></div>
+    <div class="go"><a class="r" href="https://www.yelp.com/biz/burger-daddy-stuart#reviews">Read all 107 →</a><a class="w" href="https://www.yelp.com/writeareview/biz/burger-daddy-stuart">Leave a review</a></div>
+  </div>
+</div></section>
+
+
+<section class="rw"><div class="wrap">
+  <div>
+    <span class="eyebrow">Burger Daddy Rewards</span>
+    <h2>Eat burgers, <em>earn burgers.</em></h2>
+    <p>Earn points every time you order online and trade them for free food. Order faster in the app, too.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn btn-dark" href="https://2e7515129da048539bafb7f002980024.app.ordersave.com/download-app">Get the app <span class="arrow">→</span></a></div>
+  </div>
+  <div class="ph"><img loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/e978c178-173e-4632-b020-211f7ab86c19.png" alt="A Burger Daddy double smash burger"></div>
+</div></section>
+
+<section class="locs" id="locations"><div class="wrap">
+  <span class="eyebrow">Locations</span>
+  <h2>Two spots. <em>Same smash.</em></h2>
+  <div class="lgrid">
+    <div class="loc">
+      <div class="ph"><img loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/ba746bb0-3382-4db8-90a0-2b62edb005dd.jpg" alt="Burger Daddy Stuart storefront"></div>
+      <div class="bd">
+        <span class="tag" id="locTag">Open now</span>
+        <h3>Stuart</h3>
+        <dl><dt>Address</dt><dd>900 SE Indian St, Stuart, FL 34997</dd><dt>Hours</dt><dd>Sun–Thu 11–9 · Fri–Sat 11–10</dd><dt>Phone</dt><dd><a href="tel:+17722545023">(772) 254-5023</a></dd></dl>
+        <div class="act"><a class="btn btn-red" href="https://burgerdaddy.us/menu/stuartfl">Order <span class="arrow">→</span></a><a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Burger+Daddy+900+SE+Indian+St+Stuart+FL+34997">Directions</a></div>
+      </div>
+    </div>
+    <div class="loc" style="direction:ltr">
+      <div class="ph"><img loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/4d650ac6-590e-4b32-9080-1a3cf7b8e3b8.jpg" alt="Burger Daddy"></div>
+      <div class="bd">
+        <span class="tag" data-live>Open daily 11 AM</span>
+        <h3>Palm City <span class="new">New</span></h3>
+        <dl><dt>Address</dt><dd>2830 SW Mapp Rd, Palm City, FL 34990</dd><dt>Hours</dt><dd>Sun–Thu 11–9 · Fri–Sat 11–10</dd><dt>Phone</dt><dd><a href="tel:+17728883056">(772) 888-3056</a></dd></dl>
+        <div class="act"><a class="btn btn-red" href="https://burgerdaddy.us/menu/palm-city-coming-soon">Order <span class="arrow">→</span></a><a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Burger+Daddy+2830+SW+Mapp+Rd+Palm+City+FL+34990">Directions</a></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="fr"><div class="wrap">
+  <div>
+    <span class="eyebrow" style="color:#fff;opacity:.8">Partner with us</span>
+    <h2 style="margin-top:14px">Bring Burger Daddy <em>to your town.</em></h2>
+    <p>We're looking for operators who want a proven, chef-built menu and a brand people already line up for.</p>
+  </div>
+  <div class="box">
+    <ul><li>A tight menu that's quick to train</li><li>Recipes and standards from a working chef</li><li>Second location now open in Palm City</li></ul>
+    <a class="btn" href="https://burgerdaddy.us/page/franchise">Start the conversation <span class="arrow">→</span></a>
+  </div>
+</div></section>
+
+<div class="checker" aria-hidden="true"></div>
+<footer><div class="wrap">
+  <div><b>Burger Daddy Stuart</b><br>900 SE Indian St, Stuart, FL 34997<br><a href="tel:+17722545023">(772) 254-5023</a></div>
+  <div><b>Burger Daddy Palm City</b><br>2830 SW Mapp Rd, Palm City, FL 34990<br><a href="tel:+17728883056">(772) 888-3056</a></div>
+  <div><a href="https://burgerdaddy.us/catering">Catering</a> · <a href="https://burgerdaddy.us/gift-cards">Gift cards</a> · <a href="https://burgerdaddy.us/careers">Careers</a></div>
+  <div>© 2026 Southfork Hospitality, LLC</div>
+</div></footer>
+
+<nav class="bar"><a href="tel:+17722545023">Call</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Burger+Daddy+900+SE+Indian+St+Stuart+FL+34997">Map</a><a class="main" href="https://burgerdaddy.us/menu/stuartfl">Order pickup →</a></nav>
+
+<script>
+(function(){
+  // live open/closed, Stuart time
+  var HOURS={0:[11,21],1:[11,21],2:[11,21],3:[11,21],4:[11,21],5:[11,22],6:[11,22]},D=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  function f(h){return (h%12||12)+(h<12?" AM":" PM")}
+  var o={};try{new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});}catch(e){}
+  var d=D.indexOf(o.weekday);if(d<0)d=new Date().getDay();var h=(+o.hour%24||0)+(+o.minute||0)/60,t=HOURS[d],s=document.getElementById("status"),tag=document.getElementById("locTag");
+  document.getElementById("sideHours").textContent="11 – "+(t[1]-12);
+  if(h>=t[0]&&h<t[1]){s.className="status open";document.getElementById("statusText").textContent="Open til "+f(t[1]);tag.textContent="Open now";}
+  else{s.className="status closed";var n=h<t[0]?d:(d+1)%7,w=h<t[0]?"today":"tomorrow";document.getElementById("statusText").textContent="Opens "+w+" "+f(HOURS[n][0]);tag.textContent="Opens "+w+" "+f(HOURS[n][0]);tag.style.background="rgba(213,15,18,.18)";tag.style.color="#ff8a80";}
+
+  document.querySelectorAll("[data-live]").forEach(function(x){x.textContent=tag.textContent;x.style.cssText=tag.style.cssText;});
+  // header turns solid after the film
+  var hdr=document.getElementById("hdr");function sc(){hdr.classList.toggle("solid",scrollY>40)}addEventListener("scroll",sc,{passive:true});sc();
+
+  // menu: hover a row, swap the big picture
+  var rows=[].slice.call(document.querySelectorAll(".row")),pics=document.querySelectorAll("#pic img"),cap=document.getElementById("cap");
+  rows.forEach(function(r){r.addEventListener("mouseenter",function(){var i=+r.dataset.i;rows.forEach(function(x){x.classList.toggle("on",x===r)});pics.forEach(function(p,j){p.classList.toggle("on",j===i)});cap.textContent=r.querySelector("h3").textContent+" · "+r.querySelector(".pr").textContent;});});
+
+  // reveal-on-scroll zoom
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}})},{threshold:.25});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){var v=document.querySelector(".hero video");v.removeAttribute("autoplay");v.pause();}
+  // holiday band: on from Nov 20 to Jan 6, Stuart time, then it hides itself
+  (function(){var n=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"})),m=n.getMonth(),dd=n.getDate();if((m===10&&dd>=20)||m===11||(m===0&&dd<=6))document.getElementById("xmas").hidden=false;})();
+})();
+</script>
+<div class="concept" style="position:fixed;right:14px;bottom:14px;z-index:90;background:rgba(19,35,63,.9);color:#fff;font:600 12px system-ui,sans-serif;padding:8px 12px;border-radius:999px;pointer-events:none">Concept preview · not the official site</div>
+<style>@media (max-width:920px){.concept{bottom:84px!important;right:10px!important;font-size:11px!important}}</style>
+</body>
+</html>

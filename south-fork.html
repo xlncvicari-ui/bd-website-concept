@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>South Fork Kitchen &amp; Bar (concept)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1411">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1411;--deep:#16201b;--cream:#f4ede1;--paper:#faf6ef;--brass:#b8925a;--brass-l:#d8b886;--sage:#7d927f;--mute:#857a6c;--line:rgba(244,237,225,.14);
+--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;text-rendering:optimizeLegibility;font-synthesis:none}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+img{display:block;max-width:100%;image-rendering:high-quality}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--brass)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.06}
+h2{font-size:clamp(38px,4.6vw,64px)}
+h2 em,h1 em{font-style:italic;color:var(--brass)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 14.5px var(--sans);letter-spacing:.04em;text-decoration:none;padding:16px 28px;border:1px solid transparent;border-radius:2px;transition:background .25s,color .25s,border-color .25s}
+.btn-brass{background:var(--brass);color:#fff}.btn-brass:hover{background:#9f7c48}
+.btn-line{border-color:rgba(244,237,225,.6);color:#fff}.btn-line:hover{background:#fff;color:var(--ink)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:#000}
+.btn-ink-line{border-color:var(--ink);color:var(--ink)}.btn-ink-line:hover{background:var(--ink);color:#fff}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:80px}
+header nav{display:flex;gap:26px;font:600 12.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+header nav a{text-decoration:none;opacity:.85}header nav a:hover{opacity:1}
+.mark{text-align:center;color:#fff;text-decoration:none}
+.mark b{display:block;font:500 34px/1 var(--serif);letter-spacing:.22em;margin-right:-.22em}
+.mark small{display:block;font:600 9px var(--sans);letter-spacing:.3em;margin-top:6px;opacity:.8}
+.right{display:flex;justify-content:flex-end;align-items:center;gap:18px}
+.status{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--sans);color:#fff;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:#999}.open .dot{background:#6fd08c;box-shadow:0 0 0 4px rgba(111,208,140,.2)}.closed .dot{background:var(--brass-l)}
+header.solid{background:rgba(15,20,17,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+header .btn{padding:12px 20px}
+
+/* hero: slow crossfade with camera push */
+.hero{position:relative;height:100svh;min-height:640px;max-height:1020px;overflow:hidden;background:#000;color:#fff}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);filter:contrast(1.06) saturate(1.08)}
+.slide.on img{animation:push 9s cubic-bezier(.3,0,.4,1) forwards}
+.slide:nth-child(2n).on img{animation-name:pushL}
+@keyframes push{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+@keyframes pushL{from{transform:scale(1.1) translateX(1.5%)}to{transform:scale(1.02)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(120% 80% at 50% 40%,rgba(0,0,0,.1),rgba(0,0,0,.55)),linear-gradient(0deg,rgba(10,13,11,.85) 0%,rgba(10,13,11,0) 45%)}
+.grain{position:absolute;inset:-50%;z-index:2;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px;opacity:.09;mix-blend-mode:overlay;animation:grain .9s steps(6) infinite}
+@keyframes grain{0%,100%{transform:none}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(3%,3%)}}
+.hero .wrap{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding-bottom:96px}
+.hero h1{text-shadow:0 2px 30px rgba(0,0,0,.45);font-size:clamp(52px,7.6vw,118px);margin:20px 0 20px;max-width:14ch;opacity:0;animation:up 1.2s .3s forwards}
+.hero .eyebrow{color:var(--brass-l);opacity:0;animation:up 1s .1s forwards}
+.hero p{font-size:clamp(16px,1.4vw,19px);color:rgba(255,255,255,.85);max-width:52ch;opacity:0;animation:up 1.2s .5s forwards}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:32px;opacity:0;animation:up 1.2s .7s forwards}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.counter{position:absolute;right:28px;bottom:34px;z-index:3;display:flex;gap:8px}
+.counter i{width:28px;height:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.counter i b{display:block;height:100%;width:0;background:#fff}
+.counter i.on b{animation:fill 6s linear forwards}
+@keyframes fill{to{width:100%}}
+
+/* tonight bar */
+.tonight{background:var(--deep);color:var(--cream)}
+.tonight .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding-top:22px;padding-bottom:22px}
+.tonight .lbl{font:500 italic 24px var(--serif);color:var(--brass-l)}
+.tonight .what{font-size:15.5px;color:rgba(244,237,225,.86)}
+.tonight .what b{color:#fff}
+.tonight a{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--brass-l);text-decoration:none;white-space:nowrap}
+
+/* intro */
+.intro{padding:130px 0 110px}
+.intro .grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.intro p{font-size:18px;color:#4a443c;margin-top:22px;max-width:46ch}
+.intro .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:end}
+.intro .pair .ph{overflow:hidden}
+.intro .pair .ph:first-child{aspect-ratio:3/4}
+.intro .pair .ph:last-child{aspect-ratio:3/4;transform:translateY(60px)}
+.intro .pair img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.intro .pair.in img{transform:scale(1)}
+.facts{display:flex;gap:34px;margin-top:36px;flex-wrap:wrap}
+.facts div{border-top:1px solid #d9cfbf;padding-top:12px}
+.facts b{display:block;font:500 30px var(--serif)}
+.facts small{color:var(--mute);font-weight:600;font-size:13px}
+
+/* menu */
+.menu{background:var(--ink);color:var(--cream);padding:120px 0}
+.menu .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.menu h2{color:#fff;margin-top:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:44px 0 10px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;color:rgba(244,237,225,.6);font:600 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:14px 16px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:#fff;border-color:var(--brass)}
+.panel{display:none;grid-template-columns:1fr 1fr;gap:0 70px}
+.panel.on{display:grid;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dish{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:24px 0;border-bottom:1px solid var(--line)}
+.dish h3{font-size:23px;color:#fff}
+.dish .pr{font:500 20px var(--serif);color:var(--brass-l)}
+.dish p{grid-column:1/-1;font-size:14.5px;color:rgba(244,237,225,.6)}
+.menu .note{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+
+/* raw bar / happy hour */
+.raw{display:grid;grid-template-columns:1.1fr 1fr;min-height:760px;background:var(--cream)}
+.raw .img{position:relative;overflow:hidden}
+.raw .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.raw .txt{padding:110px clamp(28px,6vw,110px);display:flex;flex-direction:column;justify-content:center}
+.raw h2{margin:16px 0 22px}
+.raw p{font-size:17.5px;color:#4a443c;max-width:44ch}
+.times{margin:34px 0 8px;display:grid;gap:0}
+.times div{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid #ddd2c1;font-size:15.5px}
+.times div b{font-weight:600}
+.times div span{color:var(--mute)}
+.times div.today{color:var(--ink)}
+.times div.today b::after{content:"Today";margin-left:10px;font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;background:var(--brass);color:#fff;padding:4px 8px;vertical-align:middle}
+
+/* chef + burger daddy */
+.chef{padding:130px 0;background:var(--paper)}
+.chef .grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.chef .ph{aspect-ratio:4/5;overflow:hidden}
+.chef .ph img{width:100%;height:100%;object-fit:cover}
+.chef p{font-size:18px;color:#4a443c;margin-top:20px;max-width:46ch}
+.sig{font:500 italic 30px var(--serif);margin-top:26px}
+.sig small{display:block;font:600 13px var(--sans);font-style:normal;color:var(--mute);margin-top:2px}
+.nextdoor{margin-top:38px;display:flex;gap:18px;align-items:center;background:#fff;border:1px solid #e7dccb;padding:18px 20px;text-decoration:none;max-width:520px;transition:border-color .2s}
+.nextdoor:hover{border-color:var(--brass)}
+.nextdoor img{width:72px;height:72px;object-fit:cover}
+.nextdoor b{display:block;font:500 20px var(--serif)}
+.nextdoor small{color:var(--mute);font-size:14px}
+
+/* gallery ribbon */
+.ribbon{overflow:hidden;background:var(--ink);padding:18px 0}
+.ribbon .track{display:flex;gap:18px;width:max-content;animation:mq 60s linear infinite}
+.ribbon img{height:300px;width:auto;aspect-ratio:3/4;object-fit:cover}
+.ribbon:hover .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* private dining */
+.private{padding:120px 0;background:var(--deep);color:var(--cream)}
+.private .grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.private h2{color:#fff;margin-top:14px}
+.private p{font-size:17.5px;color:rgba(244,237,225,.78);margin-top:20px;max-width:46ch}
+.private ul{list-style:none;margin-top:26px}
+.private li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.private li::before{content:"—";color:var(--brass)}
+.private .ph{aspect-ratio:4/3;overflow:hidden}
+.private .ph img{width:100%;height:100%;object-fit:cover}
+
+/* visit */
+.visit{padding:120px 0}
+.visit .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-top:50px}
+.visit h3{font-size:24px;margin-bottom:12px}
+.visit p,.visit dd{color:#4a443c}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
+.visit dt{font-weight:600}
+.vip{margin-top:80px;background:var(--ink);color:var(--cream);padding:46px;display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.vip h3{font-size:34px;color:#fff}
+.vip p{color:rgba(244,237,225,.7);margin-top:8px}
+.vip form{display:flex;gap:10px;flex-wrap:wrap}
+.vip input{flex:1;min-width:220px;background:transparent;border:1px solid rgba(244,237,225,.4);color:#fff;padding:16px 18px;font:15px var(--sans);border-radius:2px}
+.vip input::placeholder{color:rgba(244,237,225,.5)}
+.vip .ok{display:none;color:var(--brass-l);margin-top:10px;font-size:14px}
+
+footer{background:#0a0d0b;color:#8f877b;padding:56px 0 130px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+footer a{color:#fff;text-decoration:none}
+.bar{display:none}
+
+@media (max-width:920px){
+  header .wrap{grid-template-columns:auto 1fr}header nav{display:none}.mark{text-align:left}.mark b{font-size:26px}.mark small{display:none}
+  header .right .btn{display:none}
+  .hero{min-height:600px}.hero .wrap{padding-bottom:110px}.hero .ctas .btn{flex:1;justify-content:center;white-space:nowrap;padding:15px 12px;font-size:13.5px}.counter{display:none}
+  .tonight .wrap{grid-template-columns:1fr;gap:6px}
+  .intro{padding:80px 0 90px}.intro .grid{grid-template-columns:1fr;gap:44px}
+  .menu{padding:84px 0}.panel{grid-template-columns:1fr}
+  .tabs{flex-wrap:nowrap;overflow-x:auto}.tabs button{white-space:nowrap}
+  .raw{grid-template-columns:1fr;min-height:0}.raw .img{aspect-ratio:4/3}.raw .txt{padding:64px 28px}
+  .chef{padding:84px 0}.chef .grid{grid-template-columns:1fr;gap:40px}
+  .ribbon img{height:200px}
+  .private{padding:84px 0}.private .grid{grid-template-columns:1fr;gap:36px}
+  .visit{padding:84px 0}.visit .grid{grid-template-columns:1fr;gap:30px}
+  .vip{grid-template-columns:1fr;padding:30px 24px;margin-top:56px}
+  .bar{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;position:fixed;inset:auto 0 0 0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(15,20,17,.96);backdrop-filter:blur(10px)}
+  .bar a{display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:600;font-size:14px;padding:14px 4px;background:rgba(255,255,255,.08);color:#fff;border-radius:2px}
+  .bar a.main{background:var(--brass)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1,.hero p,.hero .ctas,.hero .eyebrow{opacity:1}}
+</style>
+</head>
+<body>
+
+<header id="hdr"><div class="wrap">
+  <nav><a href="#menu">Menu</a><a href="#happy-hour">Happy hour</a><a href="#private">Private dining</a><a href="#visit">Visit</a></nav>
+  <a class="mark" href="#"><b>SFK</b><small>SOUTH FORK KITCHEN &amp; BAR</small></a>
+  <div class="right">
+    <span class="status" id="status"><span class="dot"></span><span id="statusText">Dinner from 4 PM</span></span>
+    <a class="btn btn-brass" href="https://tabit.us/online-reservations/create-reservation?step=search&amp;orgId=64d2d0d3a4ede6a8a2ce11c8&amp;type=future_reservation">Reserve</a>
+  </div>
+</div></header>
+
+<section class="hero">
+  <div class="slide on"><img fetchpriority="high" decoding="async" src="https://popmenucloud.com/cdn-cgi/image/width%3D2880%2Cheight%3D2880%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D82/epgayjuh/b29a6276-6765-4625-8cae-5d5ae7f66709.jpg" srcset="https://popmenucloud.com/cdn-cgi/image/width%3D1200%2Cheight%3D1200%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D82/epgayjuh/b29a6276-6765-4625-8cae-5d5ae7f66709.jpg 1200w, https://popmenucloud.com/cdn-cgi/image/width%3D2880%2Cheight%3D2880%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D82/epgayjuh/b29a6276-6765-4625-8cae-5d5ae7f66709.jpg 2880w" sizes="100vw" alt=""></div>
+  <div class="slide"><img decoding="async" src="https://popmenucloud.com/cdn-cgi/image/width%3D2880%2Cheight%3D2880%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D82/epgayjuh/a1c5f567-3055-4d62-b654-fe0d8a471d7f.jpg" srcset="https://popmenucloud.com/cdn-cgi/image/width%3D1200%2Cheight%3D1200%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D82/epgayjuh/a1c5f567-3055-4d62-b654-fe0d8a471d7f.jpg 1200w, https://popmenucloud.com/cdn-cgi/image/width%3D2880%2Cheight%3D2880%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D82/epgayjuh/a1c5f567-3055-4d62-b654-fe0d8a471d7f.jpg 2880w" sizes="100vw" alt=""></div>
+  <div class="slide"><img decoding="async" src="https://popmenucloud.com/cdn-cgi/image/width%3D2880%2Cheight%3D2880%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D82/epgayjuh/847bc39f-bf6e-4d2e-8420-e4f3941dd279.jpg" srcset="https://popmenucloud.com/cdn-cgi/image/width%3D1200%2Cheight%3D1200%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D82/epgayjuh/847bc39f-bf6e-4d2e-8420-e4f3941dd279.jpg 1200w, https://popmenucloud.com/cdn-cgi/image/width%3D2880%2Cheight%3D2880%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D82/epgayjuh/847bc39f-bf6e-4d2e-8420-e4f3941dd279.jpg 2880w" sizes="100vw" alt=""></div>
+  <div class="slide"><img decoding="async" src="https://popmenucloud.com/cdn-cgi/image/width%3D2880%2Cheight%3D2880%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D82/epgayjuh/8137e26e-e8e6-4157-8820-4cfbfa8a7008.jpg" srcset="https://popmenucloud.com/cdn-cgi/image/width%3D1200%2Cheight%3D1200%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D82/epgayjuh/8137e26e-e8e6-4157-8820-4cfbfa8a7008.jpg 1200w, https://popmenucloud.com/cdn-cgi/image/width%3D2880%2Cheight%3D2880%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D82/epgayjuh/8137e26e-e8e6-4157-8820-4cfbfa8a7008.jpg 2880w" sizes="100vw" alt=""></div>
+  <div class="grain"></div>
+  <div class="wrap">
+    <span class="eyebrow">Stuart, Florida · Since 2017</span>
+    <h1>Cooked from the <em>season,</em> not a script.</h1>
+    <p>Chef Ron Kerr's scratch kitchen on SE Indian St. Local farms, cold-water oysters, wood-fired steaks and a cocktail list worth staying for.</p>
+    <div class="ctas">
+      <a class="btn btn-brass" href="https://tabit.us/online-reservations/create-reservation?step=search&amp;orgId=64d2d0d3a4ede6a8a2ce11c8&amp;type=future_reservation">Reserve a table</a>
+      <a class="btn btn-line" href="#menu">See tonight's menu</a>
+    </div>
+  </div>
+  <div class="counter" id="counter"><i class="on"><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+</section>
+
+<div class="tonight"><div class="wrap">
+  <span class="lbl" id="tonightLbl">Tonight</span>
+  <span class="what" id="tonightWhat">Dinner from 4 PM.</span>
+  <a href="#happy-hour">Happy hour details →</a>
+</div></div>
+
+<section class="intro"><div class="wrap grid">
+  <div>
+    <span class="eyebrow">The kitchen</span>
+    <h2 style="margin-top:16px">Bold food, <em>honest</em> ingredients.</h2>
+    <p>The menu changes with what local farms and responsible purveyors bring in. Everything is made from scratch, from the pimento cheese on the bread board to the brandy peppercorn on the steaks.</p>
+    <p>Pair it with a cocktail from the bar or a bottle from the award-winning wine list.</p>
+    <div class="facts"><div><b>Scratch</b><small>Every sauce, every dressing</small></div><div><b>Seasonal</b><small>Menu that keeps moving</small></div><div><b>Wood fired</b><small>Steaks, chops and pizza</small></div></div>
+  </div>
+  <div class="pair reveal">
+    <div class="ph"><img loading="lazy" decoding="async" src="https://popmenucloud.com/cdn-cgi/image/width%3D1400%2Cheight%3D1400%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D82/epgayjuh/0a0f0b35-89ac-4902-8d51-9bff8ad0d6e5.jpg" alt="Atlantic salmon"></div>
+    <div class="ph"><img loading="lazy" decoding="async" src="https://popmenucloud.com/cdn-cgi/image/width%3D1400%2Cheight%3D1400%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D82/epgayjuh/bcd54abd-3594-4938-9a1f-786fa13fd4d9.jpg" alt="Craft cocktail"></div>
+  </div>
+</div></section>
+
+<section class="menu" id="menu"><div class="wrap">
+  <div class="head">
+    <div><span class="eyebrow">The menu</span><h2>What we're <em>cooking.</em></h2></div>
+    <a class="btn btn-line" href="https://www.southforkkitchenandbar.com/menu">Full menu</a>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="on" data-p="0">Starters</button><button data-p="1">Raw bar</button><button data-p="2">Garden</button><button data-p="3">Mains</button><button data-p="4">Wood-fired steaks</button>
+  </div>
+  <div class="panel on">
+    <div class="dish"><h3>Bread Board</h3><span class="pr">16</span><p>French bread, candied bacon, pimento cheese, honey butter</p></div>
+    <div class="dish"><h3>BBQ Octopus</h3><span class="pr">18</span><p>Pepperoni, chimichurri, white bean</p></div>
+    <div class="dish"><h3>Korean Pork Wings</h3><span class="pr"></span><p>Honey soy BBQ, peanuts, scallions, cilantro</p></div>
+    <div class="dish"><h3>Cuban Empanada</h3><span class="pr">14</span><p>Mustard sauce, pickle</p></div>
+    <div class="dish"><h3>Wood Fired Pizza</h3><span class="pr">22</span><p>Fresh mozzarella, tomato sauce, prosciutto, basil pesto</p></div>
+    <div class="dish"><h3>Pot of Meatballs</h3><span class="pr"></span><p>24-month Parmigiano, garlic bread</p></div>
+  </div>
+  <div class="panel">
+    <div class="dish"><h3>Coldwater Oysters</h3><span class="pr"></span><p>A dozen, truffled soy, cocktail sauce</p></div>
+    <div class="dish"><h3>Jumbo Shrimp Cocktail</h3><span class="pr">4 ea</span><p>Cocktail sauce</p></div>
+    <div class="dish"><h3>Crispy Tuna Sushi</h3><span class="pr"></span><p>Crispy rice, eel sauce, truffle soy chipotle aioli</p></div>
+    <div class="dish"><h3>Salmon Crudo</h3><span class="pr"></span><p>Ginger, cucumber, maple ponzu</p></div>
+    <div class="dish"><h3>Clam Chowder</h3><span class="pr"></span><p>New England style, with bacon</p></div>
+  </div>
+  <div class="panel">
+    <div class="dish"><h3>Brussels &amp; Kale Caesar</h3><span class="pr">16</span><p>Parmesan, brioche croutons, house Caesar</p></div>
+    <div class="dish"><h3>Burrata Panzanella</h3><span class="pr">18</span><p>Tomato, cucumber, red onion, basil, grilled bread</p></div>
+    <div class="dish"><h3>Summer Beet</h3><span class="pr">14</span><p>Marinated beets, feta, pickled onion, orange, labneh, pistachio</p></div>
+    <div class="dish"><h3>SF Market Salad</h3><span class="pr"></span><p>Baby lettuce, bacon, aged cheddar, egg, corn, house ranch</p></div>
+  </div>
+  <div class="panel">
+    <div class="dish"><h3>Jumbo Scallops</h3><span class="pr">38</span><p>Local sweet corn, young herbs, coconut-basil broth</p></div>
+    <div class="dish"><h3>Atlantic Salmon</h3><span class="pr">34</span><p>Yuzu glaze, cauliflower purée, sesame broccolini, macadamia crunch</p></div>
+    <div class="dish"><h3>Fish &amp; Chips</h3><span class="pr">28</span><p>Beer-battered Atlantic cod, house tartar, beef tallow fries</p></div>
+    <div class="dish"><h3>BAMF Burger</h3><span class="pr"></span><p>Bacon-onion jam, chipotle aioli, American cheese, beef tallow fries</p></div>
+    <div class="dish"><h3>Parmesan Crusted Chicken</h3><span class="pr"></span><p>Garlic spinach, roasted tomato &amp; lemon sauce</p></div>
+    <div class="dish"><h3>Stir Fry "Rice"</h3><span class="pr">24</span><p>Farro, seasonal vegetables, smoked chili yum yum sauce</p></div>
+  </div>
+  <div class="panel">
+    <div class="dish"><h3>Prime NY Strip, 14 oz</h3><span class="pr">58</span><p>Choose a sauce: mushroom crème, brandy peppercorn, garlic herb butter or red wine demi</p></div>
+    <div class="dish"><h3>Prime Ribeye, 20 oz</h3><span class="pr">68</span><p>Same sauces, wood fired</p></div>
+    <div class="dish"><h3>Filet Mignon, 8 oz</h3><span class="pr"></span><p>Wood fired, your sauce</p></div>
+    <div class="dish"><h3>Cider Brine Pork Chop, 16 oz</h3><span class="pr"></span><p>Wood fired, your sauce</p></div>
+  </div>
+  <div class="note"><a class="btn btn-brass" href="https://tabit.us/online-reservations/create-reservation?step=search&amp;orgId=64d2d0d3a4ede6a8a2ce11c8&amp;type=future_reservation">Book a table</a><a class="btn btn-line" href="https://tabit.us/tabit-order?site=64d2d0d3a4ede6a8a2ce11c8&amp;step=enter">Order for pickup</a></div>
+</div></section>
+
+<section class="raw" id="happy-hour">
+  <div class="img"><img loading="lazy" decoding="async" src="https://popmenucloud.com/cdn-cgi/image/width%3D2000%2Cheight%3D2000%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D82/epgayjuh/41bfb7e7-1c31-4952-a1df-66669f022465.jpg" alt="Coldwater oysters"></div>
+  <div class="txt">
+    <span class="eyebrow">Happy hour</span>
+    <h2>Half off the <em>raw bar.</em></h2>
+    <p>Oysters, jumbo shrimp cocktail, crudo, chowder and the crispy tuna sushi, all half price. Half off classic cocktails and $4 off signatures too.</p>
+    <div class="times" id="times">
+      <div data-d="2,3,4,5,6"><b>Tuesday – Saturday, bar</b><span>4 – 7 PM</span></div>
+      <div data-d="2,3,4,5,6"><b>Tuesday – Saturday, dining room</b><span>4 – 6 PM</span></div>
+      <div data-d="0"><b>Sunday, whole restaurant</b><span>4 – 9 PM</span></div>
+    </div>
+    <div style="margin-top:26px"><a class="btn btn-ink" href="https://tabit.us/online-reservations/create-reservation?step=search&amp;orgId=64d2d0d3a4ede6a8a2ce11c8&amp;type=future_reservation">Save a seat</a></div>
+  </div>
+</section>
+
+<section class="chef"><div class="wrap grid">
+  <div class="ph"><img loading="lazy" decoding="async" src="https://popmenucloud.com/cdn-cgi/image/width%3D1600%2Cheight%3D1600%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D82/epgayjuh/7e6074ca-b3b2-4589-ab35-823f59a764ca.jpg" alt="South Fork dining room"></div>
+  <div>
+    <span class="eyebrow">The chef</span>
+    <h2 style="margin-top:16px">Ron Kerr's <em>kitchen.</em></h2>
+    <p>Ron opened South Fork in December 2017. The menu is seasonal and made from scratch, and the service is warm without being stiff.</p>
+    <p>The BAMF Burger was born here. It got its own home next door.</p>
+    <div class="sig">Ron Kerr<small>Chef &amp; owner</small></div>
+    <a class="nextdoor" href="https://burgerdaddy.us/stuartfl"><img loading="lazy" decoding="async" src="https://burgerdaddy.us/pluto-images/843ed64c-f92b-409e-a397-ec8b8992cf62.jpg" alt=""><div><b>Burger Daddy, next door</b><small>Smash burgers, shakes and cold beer, open from 11 AM →</small></div></a>
+  </div>
+</div></section>
+
+<div class="ribbon" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="private" id="private"><div class="wrap grid">
+  <div>
+    <span class="eyebrow">Private dining</span>
+    <h2>A room for <em>twelve.</em></h2>
+    <p>Birthdays, anniversaries, rehearsal dinners and client nights. Chef Ron's full scratch menu with craft cocktail service, in a private room.</p>
+    <ul><li>Up to 12 guests</li><li>Chef Ron's full scratch menu</li><li>Craft cocktail service</li></ul>
+    <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-brass" href="https://www.southforkkitchenandbar.com/contact">Plan an event</a><a class="btn btn-line" href="tel:+17722477382">Call (772) 247-7382</a></div>
+  </div>
+  <div class="ph"><img loading="lazy" decoding="async" src="https://popmenucloud.com/cdn-cgi/image/width%3D1800%2Cheight%3D1800%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D82/epgayjuh/68a8a745-dc36-414c-a8b8-f05b3d63d940.jpg" alt="Dessert"></div>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap">
+  <span class="eyebrow">Visit</span>
+  <h2 style="margin-top:14px">Find us on <em>Indian Street.</em></h2>
+  <div class="grid">
+    <div><h3>Where</h3><p>950 SE Indian St<br>Stuart, FL 34997</p><p style="margin-top:16px"><a class="btn btn-ink-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=South+Fork+Kitchen+950+SE+Indian+St+Stuart+FL+34997">Directions</a></p></div>
+    <div><h3>When</h3><dl><dt>Sun – Thu</dt><dd>4 – 9 PM</dd><dt>Fri – Sat</dt><dd>4 – 10 PM</dd><dt>Happy hour</dt><dd>Tue – Sun from 4</dd></dl></div>
+    <div><h3>Reach us</h3><p><a href="tel:+17722477382">(772) 247-7382</a><br><a href="https://www.instagram.com/southforkkitchenandbar/">@southforkkitchenandbar</a></p><p style="margin-top:16px"><a class="btn btn-brass" href="https://tabit.us/gift-cards/create-card?accountGuid=E10725F1-890B-4F35-B48C-505F141A5B9E&amp;step=0">Gift cards</a></p></div>
+  </div>
+  <div class="vip">
+    <div><h3>The South Fork list</h3><p>Events, secret menus, offers and loyalty rewards, before anyone else hears about them.</p></div>
+    <div><form id="vip"><input type="email" placeholder="Your email" aria-label="Email" required><button class="btn btn-brass" type="submit">Join</button></form><div class="ok" id="ok">Preview: this would add you to South Fork's VIP list.</div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><div><b style="color:#fff">South Fork Kitchen &amp; Bar</b><br>950 SE Indian St, Stuart, FL 34997</div><div><a href="https://www.southforkkitchenandbar.com/join-our-team">Careers</a> · <a href="https://www.southforkkitchenandbar.com/faq">FAQ</a> · <a href="https://burgerdaddy.us/stuartfl">Burger Daddy</a></div></div></footer>
+
+<nav class="bar"><a href="tel:+17722477382">Call</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=South+Fork+Kitchen+950+SE+Indian+St+Stuart+FL+34997">Map</a><a class="main" href="https://tabit.us/online-reservations/create-reservation?step=search&amp;orgId=64d2d0d3a4ede6a8a2ce11c8&amp;type=future_reservation">Reserve a table</a></nav>
+
+<script>
+(function(){
+  var CDN="https://popmenucloud.com/cdn-cgi/image/width%3D900%2Cheight%3D900%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D80/epgayjuh/";
+  // gallery ribbon (their real photos), doubled for a seamless loop
+  var G=["1b6b1ead-7eac-493b-bdd8-59e19ad440da","35de779c-b74b-4fa8-a788-59644c448bab","d051e0e9-3534-431e-bfb5-a6aeee05ed9b","2be0a745-0d23-46e0-8cee-0c5bd2a338cf","a05e6cb2-a003-4180-9e6e-9216bcc7836f","aadba2a8-6fd6-42a8-bd76-4f734bc278ee","bd27f92c-c2c6-4994-aa7e-2a24b65eb03f","41bfb7e7-1c31-4952-a1df-66669f022465"];
+  var tr=document.getElementById("track");G.concat(G).forEach(function(id){var i=new Image();i.loading="lazy";i.decoding="async";i.alt="";i.src=CDN+id+".jpg";tr.appendChild(i);});
+
+  // hero slideshow
+  var sl=document.querySelectorAll(".slide"),ct=document.querySelectorAll("#counter i"),k=0,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduce)setInterval(function(){if(document.hidden)return;sl[k].classList.remove("on");ct[k].classList.remove("on");k=(k+1)%sl.length;sl[k].classList.add("on");void ct[k].offsetWidth;ct[k].classList.add("on");},6000);
+
+  // live status + tonight line, Stuart time
+  var H={0:[16,21],1:[16,21],2:[16,21],3:[16,21],4:[16,21],5:[16,22],6:[16,22]},D=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var o={};try{new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"long",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});}catch(e){}
+  var d=D.indexOf(o.weekday);if(d<0)d=new Date().getDay();var h=(+o.hour%24||0)+(+o.minute||0)/60,t=H[d],s=document.getElementById("status"),st=document.getElementById("statusText");
+  function f(x){return (x%12||12)+(x<12?" AM":" PM")}
+  if(h>=t[0]&&h<t[1]){s.className="status open";st.textContent="Open til "+f(t[1]);}else{s.className="status closed";st.textContent=h<t[0]?"Opens today at 4 PM":"Opens tomorrow at 4 PM";}
+  var w=document.getElementById("tonightWhat"),lbl=document.getElementById("tonightLbl");
+  if(h>=t[1]){lbl.textContent="Tomorrow";d=(d+1)%7;}
+  if(d===0)w.innerHTML="<b>Happy hour all night, 4 – 9 PM.</b> Half off the raw bar and classic cocktails, whole restaurant.";
+  else if(d===1)w.innerHTML="<b>Dinner 4 – 9 PM.</b> Book ahead for a table, or grab a seat at the bar.";
+  else w.innerHTML="<b>Happy hour 4 – 7 PM at the bar,</b> 4 – 6 in the dining room. Dinner til "+f(H[d][1])+".";
+  document.querySelectorAll("#times div").forEach(function(r){if(r.dataset.d.split(",").indexOf(String(d))>-1)r.classList.add("today");});
+
+  // menu tabs
+  var tabs=document.querySelectorAll(".tabs button"),ps=document.querySelectorAll(".panel");
+  tabs.forEach(function(b){b.addEventListener("click",function(){tabs.forEach(function(x){x.classList.toggle("on",x===b)});ps.forEach(function(p,i){p.classList.toggle("on",i===+b.dataset.p)});});});
+  document.querySelectorAll(".dish .pr").forEach(function(p){if(!p.textContent.trim())p.textContent="";});
+
+  // header + reveal
+  var hdr=document.getElementById("hdr");function sc(){hdr.classList.toggle("solid",scrollY>40)}addEventListener("scroll",sc,{passive:true});sc();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}})},{threshold:.2});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+  document.getElementById("vip").addEventListener("submit",function(e){e.preventDefault();document.getElementById("ok").style.display="block";});
+})();
+</script>
+<div class="concept" style="position:fixed;right:14px;bottom:14px;z-index:90;background:rgba(19,35,63,.9);color:#fff;font:600 12px system-ui,sans-serif;padding:8px 12px;border-radius:999px;pointer-events:none">Concept preview · not the official site</div>
+<style>@media (max-width:920px){.concept{bottom:84px!important;right:10px!important;font-size:11px!important}}</style>
+</body>
+</html>
